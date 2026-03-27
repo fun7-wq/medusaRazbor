@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологическое досье: Илья (medusai)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        .accordion-content {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px; /* Arbitrary large number */
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .avatar-glow {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.5), inset 0 0 20px rgba(99, 102, 241, 0.3);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.4); }
+            100% { box-shadow: 0 0 35px rgba(139, 92, 246, 0.6); }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 9999;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(99,102,241,0.2) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen relative overflow-x-hidden pb-16">
+    <div class="scanline fixed top-0 left-0 w-full h-full"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <div class="inline-block px-3 py-1 mb-4 rounded-full bg-indigo-900/50 border border-indigo-500/30 text-indigo-300 font-mono text-sm tracking-widest uppercase">
+                <i class="fas fa-lock mr-2"></i> Уровень доступа: Секретно
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400 tracking-tight mb-2">
+                Клиническое Досье №404
+            </h1>
+            <p class="text-slate-400 font-mono text-sm">Объект: Анализ поведенческих паттернов</p>
+        </header>
+
+        <!-- Profile Card -->
+        <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/50 rounded-3xl p-6 md:p-8 shadow-2xl mb-10 fade-in-up delay-100 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-purple-500/20"></div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center md:items-start relative z-10">
+                <!-- Avatar -->
+                <div class="relative shrink-0">
+                    <img src="https://i.imgur.com/S9KtlI7.jpeg" alt="Илья" class="w-48 h-48 rounded-full object-cover border-4 border-slate-800 avatar-glow relative z-10">
+                    <div class="absolute bottom-2 right-2 bg-emerald-500 w-6 h-6 rounded-full border-4 border-slate-800 z-20 tooltip" title="В сети"></div>
+                </div>
+
+                <!-- Info -->
+                <div class="flex-1 w-full text-center md:text-left">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-1">Илья <span class="text-indigo-400 text-xl">(@medusai)</span></h2>
+                            <p class="text-slate-400 italic">Он же самопровозглашенная «лысая гнида»</p>
+                        </div>
+                        <div class="px-4 py-2 bg-red-900/30 border border-red-500/30 text-red-400 rounded-lg font-mono text-xs uppercase font-bold text-center">
+                            Опасность: <br> Токсично-ироничный
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-slate-900/50 rounded-xl p-4 flex items-center gap-3 border border-slate-700/50">
+                            <div class="bg-indigo-500/20 p-2 rounded-lg text-indigo-400"><i class="fas fa-hourglass-half"></i></div>
+                            <div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Возраст</div>
+                                <div class="font-medium">32 годика <span class="text-slate-400 text-sm">(суставы на все 60)</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-900/50 rounded-xl p-4 flex items-center gap-3 border border-slate-700/50">
+                            <div class="bg-purple-500/20 p-2 rounded-lg text-purple-400"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Ареал обитания</div>
+                                <div class="font-medium">Суровый Урал</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/50 rounded-xl p-4 flex items-center gap-3 border border-slate-700/50 sm:col-span-2">
+                            <div class="bg-blue-500/20 p-2 rounded-lg text-blue-400"><i class="fas fa-laptop-code"></i></div>
+                            <div>
+                                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Род деятельности</div>
+                                <div class="font-medium">Айтишник-металлург, повелитель БД</div>
+                                <div class="text-sm text-slate-400 mt-1">Профессионально пьет кофе, смотрит мемы и делает вид, что руководит.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion Sections -->
+        <div class="space-y-4 fade-in-up delay-200">
+            <h3 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-2 flex items-center gap-3">
+                <i class="fas fa-microscope text-indigo-400"></i> Психологический разбор
+            </h3>
+
+            <!-- Item 1 -->
+            <div class="bg-slate-800/40 border border-slate-700 rounded-2xl overflow-hidden transition-all hover:bg-slate-800/60">
+                <button class="w-full px-6 py-5 flex items-center justify-between focus:outline-none" onclick="toggleAccordion('sec1')">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-indigo-400 shrink-0">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="font-bold text-lg">1. Я-концепция и защитные механизмы</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-sec1"></i>
+                </button>
+                <div id="sec1" class="accordion-content px-6 border-t border-slate-700/50 mx-4">
+                    <h4 class="text-indigo-300 font-mono text-sm mb-3">«Лучшая защита — это самообосраться»</h4>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Илья — это классический пример человека, который использует радикальную самоиронию как непробиваемый щит. Он регулярно и с удовольствием называет себя жирным, лысым, страшным уродцем с микропенисом и ростом 153 см.
+                    </p>
+                    <div class="bg-indigo-900/20 border-l-4 border-indigo-500 p-4 rounded-r-lg">
+                        <strong class="text-indigo-400 block mb-1">Психологический смысл:</strong>
+                        <span class="text-sm text-slate-300">Если ты сам назовешь себя «лысой гнидой», пухляшом и карликом, то как тебя смогут оскорбить другие? Никак. Он превентивно обесценивает себя, чтобы лишить собеседников (особенно женщин и хейтеров) оружия. За этой толстой броней из постиронии, мемов и шуток про говно прячется ранимый парень с «тонкой душевной организацией», который «все принимает близко к сердцу».</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bg-slate-800/40 border border-slate-700 rounded-2xl overflow-hidden transition-all hover:bg-slate-800/60">
+                <button class="w-full px-6 py-5 flex items-center justify-between focus:outline-none" onclick="toggleAccordion('sec2')">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-pink-400 shrink-0">
+                            <i class="fas fa-heart-crack"></i>
+                        </div>
+                        <span class="font-bold text-lg">2. Отношения с женщинами</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-sec2"></i>
+                </button>
+                <div id="sec2" class="accordion-content px-6 border-t border-slate-700/50 mx-4">
+                    <h4 class="text-pink-300 font-mono text-sm mb-3">Латентный подкаблучник под маской альфа-бабуина</h4>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Его отношение к противоположному полу — это шедевр двоемыслия. С одной стороны, он постоянно бурчит про «вумен момент», высмеивает феминизм, женскую логику и жалуется на «вагинокапитализм». Он строит из себя циничного мизогина, который отправляет женщин «с дубиной в пещеру».
+                    </p>
+                    <p class="text-slate-300 leading-relaxed bg-slate-900/50 p-4 rounded-lg">
+                        <strong class="text-pink-400">Но по факту?</strong> Илья — главный чатовский ловелас, который жить не может без женского внимания. Он помнит, кто какую аватарку поставил, желает Кате, Наташе и Ане доброго утра, флиртует, просит скинуть фоточки и постоянно проверяет, на месте ли его «гарем». Его показная грубость — это просто способ дергать девочек за косички, чтобы они обратили на него внимание. Он сам признается: женщины, которые его бесят, его привлекают.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bg-slate-800/40 border border-slate-700 rounded-2xl overflow-hidden transition-all hover:bg-slate-800/60">
+                <button class="w-full px-6 py-5 flex items-center justify-between focus:outline-none" onclick="toggleAccordion('sec3')">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-red-400 shrink-0">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <span class="font-bold text-lg">3. Отношения с властью</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-sec3"></i>
+                </button>
+                <div id="sec3" class="accordion-content px-6 border-t border-slate-700/50 mx-4">
+                    <h4 class="text-red-300 font-mono text-sm mb-3">Бунт на коленях</h4>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Фраза <span class="bg-red-900/50 text-red-200 px-2 py-1 rounded">«Админы охуели»</span> — это его мантра, его религия, его утренний гимн. Илья обожает ходить по краю бана. Ему нравится дразнить модераторов, провоцировать их и проверять границы дозволенного.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Но это бунт ради бунта, безопасный экстрим. Он как подросток, который кричит на училку, зная, что в угол его все равно не поставят (а если поставят, он будет радостно оттуда комментировать). Ему жизненно необходим этот «горячий стул» и петушиные бои в комментариях, чтобы чувствовать себя живым.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-slate-800/40 border border-slate-700 rounded-2xl overflow-hidden transition-all hover:bg-slate-800/60">
+                <button class="w-full px-6 py-5 flex items-center justify-between focus:outline-none" onclick="toggleAccordion('sec4')">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
+                            <i class="fas fa-masks-theater"></i>
+                        </div>
+                        <span class="font-bold text-lg">4. Внутренний конфликт</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-sec4"></i>
+                </button>
+                <div id="sec4" class="accordion-content px-6 border-t border-slate-700/50 mx-4">
+                    <h4 class="text-emerald-300 font-mono text-sm mb-3">Дединсайд с шилом в заднице</h4>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Илья позиционирует себя как старого, уставшего от жизни «дединсайда», который мечтает только продавливать диван, лежать в ванной и чтобы его никто не трогал. Он заявляет, что ненавидит людей и суету («Восток не терпит суеты»).
+                    </p>
+                    <p class="text-slate-300 leading-relaxed border-l-4 border-emerald-500 pl-4">
+                        Но реальность выдает его с потрохами. Этот «ленивый социофоб» гоняет на эндуро-мотоциклах по болотам, падает, ломает ноги, ходит в горы, собирает грибы, ездит на рыбалку, коптит сало, делает лодочки из кабачков и варит борщи. Для человека, которому «все лень», у него подозрительно активная жизнь.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagnosis & Recommendations -->
+        <div class="mt-12 bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border border-indigo-500/50 rounded-3xl p-8 shadow-[0_0_30px_rgba(99,102,241,0.15)] fade-in-up delay-300 relative overflow-hidden">
+            <!-- Background Decoration -->
+            <i class="fas fa-file-medical text-9xl absolute -bottom-10 -right-10 text-indigo-500/10 transform rotate-12"></i>
+            
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg shadow-indigo-500/30">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold text-white">Медицинское заключение</h3>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-lg font-bold text-indigo-300 uppercase tracking-widest mb-2 font-mono">Диагноз и психопортрет</h4>
+                    <div class="bg-black/30 rounded-xl p-5 border border-slate-700/50 backdrop-blur-sm">
+                        <p class="text-xl text-white font-medium mb-3">
+                            <span class="text-red-400"><i class="fas fa-triangle-exclamation mr-2"></i>Синдром:</span> Хронический интернет-шут с ярко выраженной потребностью во внимании.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            Илья — это умный (не зря же окончил аспирантуру), но заскучавший мужчина. Он прячет свой интеллект за сортирным юмором, сленгом и нарочитыми ошибками (па-рузке, кросевое, вуменсы). Чат для него — это сцена и одновременно кресло психотерапевта. Он генерирует хаос, потому что в реальной жизни он, скорее всего, ответственный, спокойный и даже где-то занудный инженер, который просто устал быть правильным.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold text-emerald-400 uppercase tracking-widest mb-3 font-mono">
+                        <i class="fas fa-pills mr-2"></i>Рецепт / Рекомендации
+                    </h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 bg-slate-900/40 p-3 rounded-lg border border-slate-700/30 hover:border-emerald-500/50 transition-colors">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span class="text-slate-200">Продолжать пить кофе литрами.</span>
+                        </li>
+                        <li class="flex items-start gap-3 bg-slate-900/40 p-3 rounded-lg border border-slate-700/30 hover:border-emerald-500/50 transition-colors">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span class="text-slate-200">Чаще ездить на природу.</span>
+                        </li>
+                        <li class="flex items-start gap-3 bg-slate-900/40 p-3 rounded-lg border border-slate-700/30 hover:border-emerald-500/50 transition-colors">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span class="text-slate-200">Беречь суставы от бега (они не казенные).</span>
+                        </li>
+                        <li class="flex items-start gap-3 bg-red-900/20 p-3 rounded-lg border border-red-500/30 hover:border-red-500/80 transition-colors">
+                            <i class="fas fa-bullhorn text-red-500 mt-1"></i>
+                            <span class="text-slate-100 font-medium">И ни в коем случае не переставать говорить, что <span class="text-red-400">«админы охуели»</span>. Иначе баланс Вселенной будет нарушен.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Official stamp -->
+                <div class="absolute bottom-4 right-6 opacity-30 transform rotate-[-15deg] pointer-events-none">
+                    <div class="border-4 border-red-500 rounded-full w-32 h-32 flex items-center justify-center text-red-500 font-bold text-xl uppercase tracking-widest">
+                        <div class="border-2 border-red-500 rounded-full w-28 h-28 flex flex-col items-center justify-center text-center leading-none">
+                            <span>Approved</span>
+                            <span class="text-xs mt-1 font-mono">by psycho</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            // Toggle current
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Open current
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Open the first accordion by default on load for better UX
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                toggleAccordion('sec1');
+            }, 600); // Wait for the entrance animation to almost finish
+        });
+    </script>
+</body>
+</html>
